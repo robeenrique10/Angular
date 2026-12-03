@@ -1,59 +1,103 @@
-# 001P1
+# ⚔️ Entregable 1: ¡Dragones contra Robots! 🐉🤖
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Aplicación web sencilla desarrollada con **Angular 22** (con `signal` y flujo de control `@if`) que implementa un marcador interactivo para un enfrentamiento entre **Dragones 🐉** y **Robots 🤖**.
 
-## Development server
+---
 
-To start a local development server, run:
+## 🎯 Objetivo del proyecto
 
-```bash
-ng serve
+Practicar en Angular el enlace de datos en plantilla y la actualización reactiva de la interfaz ante la interacción del usuario, todo dentro de un único componente raíz (`App`) y una sola vista.
+
+---
+
+## ✨ Funcionalidades implementadas
+
+- **Marcador inicial en cero**: Ambos equipos (`Dragones 🐉` y `Robots 🤖`) comienzan con `0` puntos mediante señales reactivas (`signal(0)`).
+- **Suma de puntos por equipo**:
+  - Botón **`Gol del dragón ✨`**: incrementa en `1` la puntuación de Dragones usando `sumarDragon()` y `.update()`.
+  - Botón **`Gol del robot 🎉`**: incrementa en `1` la puntuación de Robots usando `sumarRobots()` y `.update()`.
+- **Estado del enfrentamiento en tiempo real**: mediante el bloque `@if` / `@else if` / `@else` en la plantilla se muestra dinámicamente:
+  - `¡Dragones van ganando! 🏆` cuando Dragones supera a Robots.
+  - `¡Robots van ganando! 🏆` cuando Robots supera a Dragones.
+  - `¡Empate!` cuando ambos equipos tienen la misma puntuación (al inicio y al reiniciar).
+- **Reinicio de partida**:
+  - Botón **`Reiniciar partido 🔄`**: restablece ambas puntuaciones a `0` mediante `reiniciarPartida()` y `.set(0)`.
+- **Diseño visual**: interfaz oscura con tarjetas diferenciadas por equipo, marcador tabular centrado y diseño responsive para pantallas pequeñas (`@media (max-width: 680px)`).
+
+---
+
+## 🧩 Implementación técnica
+
+Toda la lógica y vista del marcador reside en el componente raíz `App`:
+
+- **`src/app/app.ts`**:
+  - Define los signals `puntosDragones = signal(0)` y `puntosRobots = signal(0)`.
+  - Implementa los métodos `sumarDragon()`, `sumarRobots()` y `reiniciarPartida()`.
+- **`src/app/app.html`**:
+  - Renderiza el encabezado de presentación, los nombres de ambos equipos, el marcador (`{{ puntosDragones() }}` y `{{ puntosRobots() }}`), los botones con eventos `(click)` y el mensaje condicional con `@if`.
+- **`src/app/app.css`**:
+  - Estilos del contenedor principal, tarjetas de equipos, marcador central, botones con efectos hover/focus y reglas responsive.
+
+---
+
+## 📁 Estructura relevante del proyecto
+
+```text
+001_P1/
+├── angular.json          # Configuración de Angular CLI y build (SSR habilitado)
+├── package.json          # Dependencias y scripts npm (Angular 22.3.0)
+├── README.md             # Documentación del proyecto
+└── src/
+    ├── index.html        # Documento HTML principal
+    ├── styles.css        # Estilos globales
+    ├── main.ts           # Punto de entrada en navegador
+    ├── main.server.ts    # Punto de entrada para SSR
+    ├── server.ts         # Servidor Express para SSR
+    └── app/
+        ├── app.ts        # Lógica y signals del marcador
+        ├── app.html      # Plantilla HTML del marcador
+        ├── app.css       # Estilos del componente App
+        ├── app.config.ts # Configuración de la aplicación
+        └── app.routes.ts # Definición de rutas
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## 🚀 Cómo ejecutar el proyecto
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+### Requisitos previos
 
-```bash
-ng generate component component-name
-```
+- **Node.js** y **npm** instalados.
+- **Angular CLI** (opcional de forma global; también se puede ejecutar vía `npm`).
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+### 1. Instalar dependencias
 
 ```bash
-ng build
+npm install
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+### 2. Iniciar el servidor de desarrollo
 
 ```bash
-ng test
+npm start
 ```
 
-## Running end-to-end tests
+*(Equivalente a `ng serve`)*
 
-For end-to-end (e2e) testing, run:
+Abre tu navegador en `http://localhost:4200/` para ver y probar el marcador. La página se recargará automáticamente si modificas algún archivo fuente.
+
+### 3. Compilar para producción
 
 ```bash
-ng e2e
+npm run build
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+*(Equivalente a `ng build`; genera los artefactos en el directorio `dist/`)*
 
-## Additional Resources
+### 4. Ejecutar pruebas unitarias
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+```bash
+npm test
+```
+
+*(Ejecuta los tests unitarios con Vitest mediante `ng test`)*
