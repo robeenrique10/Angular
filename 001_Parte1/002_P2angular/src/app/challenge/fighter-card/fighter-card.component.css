@@ -1,0 +1,241 @@
+:host {
+  display: block;
+  width: 100%;
+  margin: 0;
+  --faction-rgb: 168 138 255;
+  --faction-text: #c9baff;
+}
+
+:host([data-faction='robot']) {
+  --faction-rgb: 98 228 187;
+  --faction-text: #77ecc6;
+}
+
+:host([data-faction='dragon']) {
+  --faction-rgb: 255 214 68;
+  --faction-text: #ffe073;
+}
+
+/* Tarjeta principal compacta en columna */
+:host > div {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  text-align: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border: 1px solid rgb(var(--faction-rgb) / 24%);
+  border-radius: 16px;
+  background: linear-gradient(145deg, rgb(30 27 50 / 92%), rgb(21 20 35 / 95%));
+  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
+  transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease, opacity 180ms ease;
+}
+
+:host > div:hover {
+  transform: translateY(-2px);
+  border-color: rgb(var(--faction-rgb) / 52%);
+  box-shadow: 0 14px 32px rgb(var(--faction-rgb) / 13%);
+}
+
+:host(.is-defeated) > div {
+  opacity: 0.62;
+  filter: grayscale(0.35);
+}
+
+:host(.is-defeated) > div:hover {
+  transform: none;
+  box-shadow: 0 10px 26px rgb(0 0 0 / 24%);
+}
+
+/* Cabecera superior compacta con el icono/estado de facción */
+:host > div > div:first-child {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 58px;
+  border-radius: 12px;
+  border: 1px solid rgb(var(--faction-rgb) / 28%);
+  background:
+    radial-gradient(circle at 50% 45%, rgb(var(--faction-rgb) / 20%), transparent 70%),
+    rgb(12 11 22 / 55%);
+  box-shadow: inset 0 1px rgb(255 255 255 / 8%);
+}
+
+:host(.is-defeated) > div > div:first-child {
+  border-color: rgb(255 107 107 / 32%);
+  background:
+    radial-gradient(circle at 50% 45%, rgb(255 107 107 / 18%), transparent 70%),
+    rgb(12 11 22 / 65%);
+}
+
+:host > div > div:first-child p {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1;
+}
+
+/* Bloque central: nombre y estadísticas */
+:host > div > div:nth-child(2) {
+  width: 100%;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.fighter-name {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+}
+
+.faction-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  background: rgb(var(--faction-rgb) / 14%);
+  color: var(--faction-text);
+  border: 1px solid rgb(var(--faction-rgb) / 32%);
+}
+
+.fighter-name p {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  color: #fff;
+}
+
+.fighter-stats {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  align-items: center;
+}
+
+.fighter-stats > span,
+.fighter-stats p {
+  margin: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.03em;
+  border: 1px solid transparent;
+}
+
+.fighter-stats > span,
+.fighter-health {
+  background: rgb(98 228 187 / 15%);
+  color: #62e4bb;
+  border-color: rgb(98 228 187 / 35%);
+}
+
+:host(.is-defeated) .fighter-stats > span,
+:host(.is-defeated) .fighter-health {
+  background: rgb(255 107 107 / 14%);
+  color: #ff9494;
+  border-color: rgb(255 107 107 / 32%);
+}
+
+.fighter-attackt {
+  background: rgb(255 204 0 / 14%);
+  color: #ffd644;
+  border-color: rgb(255 214 68 / 30%);
+}
+
+/* Fila inferior de botones uno al lado del otro */
+.fighter-btns {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgb(255 255 255 / 8%);
+}
+
+.fighter-btns > div {
+  display: flex;
+  min-width: 0;
+}
+
+.fighter-btns button {
+  width: 100%;
+  margin: 0;
+  padding: 7px 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  cursor: pointer;
+  transition: transform 140ms ease, background 140ms ease, border-color 140ms ease, opacity 140ms ease;
+}
+
+.fighter-btns button:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+
+.btn-attack {
+  background: rgb(255 107 107 / 16%);
+  color: #ff9494;
+  border-color: rgb(255 107 107 / 36%);
+}
+
+.btn-attack:hover:not(:disabled) {
+  background: rgb(255 107 107 / 28%);
+  border-color: rgb(255 107 107 / 62%);
+}
+
+.btn-health {
+  background: rgb(98 228 187 / 16%);
+  color: #62e4bb;
+  border-color: rgb(98 228 187 / 36%);
+}
+
+.btn-health:hover:not(:disabled) {
+  background: rgb(98 228 187 / 28%);
+  border-color: rgb(98 228 187 / 62%);
+}
+
+.btn-retired {
+  background: rgb(168 138 255 / 16%);
+  color: #cbb6ff;
+  border-color: rgb(168 138 255 / 36%);
+}
+
+.btn-retired:hover:not(:disabled) {
+  background: rgb(168 138 255 / 28%);
+  border-color: rgb(168 138 255 / 62%);
+}
+
+.fighter-btns button:disabled {
+  opacity: 0.38;
+  cursor: not-allowed;
+  filter: grayscale(0.55);
+  transform: none;
+}
+
+@media (max-width: 440px) {
+  .fighter-btns {
+    grid-template-columns: 1fr;
+  }
+}

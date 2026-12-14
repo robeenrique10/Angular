@@ -1,0 +1,45 @@
+<div>
+  <div>
+    <!-- Bloque if que muestra el sticker de dragón o de robot con o sin la calavera dependiendo de si está muerto o no -->
+    @if (fighter.health == 0 && fighter.faction === 'robot') {
+      <p>🤖 · 💀</p>
+    } @else if (fighter.health == 0 && fighter.faction === 'dragon') {
+      <p>🐉 · 💀</p>
+    } @else {
+      @if (fighter.faction === 'robot') {
+        <p>🤖</p>
+      } @else {
+        <p>🐉</p>
+      }
+    }
+  </div>
+  <div>
+    <div class="fighter-name">
+      <!-- Pipe que dependiendo de la facción del luchador mostrará dragón alfa o robot titan -->
+      <span class="faction-badge">{{ fighter.faction | factionBadge }}</span>
+      <!-- Atributo de nombre del luchador -->
+      <p>{{ fighter.name }}</p>
+    </div>
+    <div class="fighter-stats">
+      <!-- Pipe que muestra el porcentaje de vida del luchador -->
+      <span>💚 {{ (fighter.health / fighter.maxHealth) | percent }}</span>
+      <!-- Atributo de ataque de un luchador -->
+      <p class="fighter-attackt">Attack Power: {{fighter.attackPower}}</p>
+    </div>
+  </div>
+  <div class="fighter-btns">
+    <div>
+      <!-- Botón de ataque del luchador, se deshabilitará cuando la vida del luchador sea 0 -->
+      <button type="button" class="btn-attack" (click)="attack.emit(fighter.id)"
+              [disabled]="fighter.status === 'derrotado'" title="Atacar">⚔️ Atacar</button>
+    </div>
+    <div>
+      <!-- Botón de curación del luchador, nunca se deshabilitará -->
+      <button type="button" class="btn-health" (click)="heal.emit(fighter.id)" title="Curar">🧪️ Sanar</button>
+    </div>
+    <div>
+      <!-- Botón de retirada del luchador, nunca se deshabilitará -->
+      <button type="button" class="btn-retired" (click)="dismiss.emit(fighter.id)" title="Retirar">🚪 Retirar</button>
+    </div>
+  </div>
+</div>
